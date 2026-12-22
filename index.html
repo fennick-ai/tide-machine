@@ -61,7 +61,7 @@ sel.onchange=()=>{if(mode==='free')load(sel.value)};
 function rndTarget(){const ks=Object.keys(P);const b=P[ks[Math.floor(Math.random()*ks.length)]];
  target=b.map(([a,p])=>({a:a*(.8+Math.random()*.4),p:(p+Math.random()*60)%360}));t0=Math.random()*1000;}
 function setMode(m){mode=m;mFree.className=m==='free'?'on':'';mGame.className=m==='game'?'on':'';rnd.hidden=m!=='game';sel.hidden=m!=='free';
- if(m==='game'){rndTarget();st=C.map(()=>({a:0,p:0}));lab();msg.textContent='A mystery port is drawn in gold. Build the teal curve to cover it.'}else{load(sel.value);msg.textContent='Drag the dials. Watch springs and neaps appear as M2 and S2 beat.'}}
+ if(m==='game'){rndTarget();st=C.map(()=>({a:0,p:0}));lab();msg.textContent='A mystery port is drawn in gold. Build the teal curve to cover it. The dashed coral line is what's still missing.'}else{load(sel.value);msg.textContent='Drag the dials. Watch springs and neaps appear as M2 and S2 beat.'}}
 mFree.onclick=()=>setMode('free');mGame.onclick=()=>setMode('game');rnd.onclick=()=>setMode('game');
 rst.onclick=()=>{st=C.map(()=>({a:0,p:0}));lab()};
 play.onclick=()=>{paused=!paused;play.textContent=paused?'▶ Play':'⏸ Pause'};
@@ -78,6 +78,7 @@ function draw(){requestAnimationFrame(draw);if(!paused)now+=.12;
  if(mode==='game'){line(target,'#e8c36a',3,t0)}
  // water fill
  const off=mode==='game'?t0:0;g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=2)g.lineTo(x,y(eval_(st,off+x/W*hs)));g.lineTo(W,H);g.fillStyle='#1f6f8b33';g.fill();
+ if(mode==='game'){g.beginPath();for(let x=0;x<=W;x+=2){const h=t0+x/W*hs;const r=eval_(target,h)-eval_(st,h);x?g.lineTo(x,y(r)):g.moveTo(x,y(r))}g.strokeStyle='#ef7b5acc';g.lineWidth=1;g.setLineDash([4,3]);g.stroke();g.setLineDash([])}
  line(st,'#5fd0e0',2.5,off);
  // spring/neap envelope hint in free mode: M2+S2 amplitude
  // moving cursor + "pier" gauge
