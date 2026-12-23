@@ -61,7 +61,7 @@ sel.onchange=()=>{if(mode==='free')load(sel.value)};
 function rndTarget(){const ks=Object.keys(P);const b=P[ks[Math.floor(Math.random()*ks.length)]];
  target=b.map(([a,p])=>({a:a*(.8+Math.random()*.4),p:(p+Math.random()*60)%360}));t0=Math.random()*1000;}
 function setMode(m){mode=m;mFree.className=m==='free'?'on':'';mGame.className=m==='game'?'on':'';rnd.hidden=m!=='game';sel.hidden=m!=='free';
- if(m==='game'){rndTarget();st=C.map(()=>({a:0,p:0}));lab();msg.textContent='A mystery port is drawn in gold. Build the teal curve to cover it. The dashed coral line is what's still missing.'}else{load(sel.value);msg.textContent='Drag the dials. Watch springs and neaps appear as M2 and S2 beat.'}}
+ if(m==='game'){rndTarget();st=C.map(()=>({a:0,p:0}));lab();msg.textContent='A mystery port is drawn in gold. Build the teal curve to cover it. The dashed coral line is what is still missing.'}else{load(sel.value);msg.textContent='Drag the dials. Watch springs and neaps appear as M2 and S2 beat.'}}
 mFree.onclick=()=>setMode('free');mGame.onclick=()=>setMode('game');rnd.onclick=()=>setMode('game');
 rst.onclick=()=>{st=C.map(()=>({a:0,p:0}));lab()};
 play.onclick=()=>{paused=!paused;play.textContent=paused?'▶ Play':'⏸ Pause'};
